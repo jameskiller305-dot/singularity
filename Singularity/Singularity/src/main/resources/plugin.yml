@@ -1,0 +1,21 @@
+name: Singularity
+version: '${project.version}'
+main: com.singularity.SingularityPlugin
+api-version: '1.21'
+description: The Singularity - a cosmic netherite sword with five abilities, an ultimate and two passives.
+commands:
+  singularity:
+    description: Singularity admin command
+    usage: /singularity <give|reload|reset> [player]
+    aliases: [sing]
+    permission: singularity.admin
+permissions:
+  singularity.admin:
+    description: Use /singularity (give, reload, reset)
+    default: op
+  singularity.use:
+    description: Use the abilities of the Singularity
+    default: true
+  singularity.nocooldown:
+    description: Ignore all Singularity cooldowns (handy for testing)
+    default: false

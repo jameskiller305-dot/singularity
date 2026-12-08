@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------
+#  Singularity configuration  (/singularity reload to apply)
+#  Damage values are in half-hearts: 2.0 = 1 heart.
+# ---------------------------------------------------------------
+
+item:
+  # Optional item model key if you ship a resource pack with a scythe model,
+  # e.g. "singularity:scythe". Leave empty to keep the normal netherite sword look.
+  model: ""
+  unbreakable: true
+
+targets:
+  players: true
+  mobs: true        # abilities also hit mobs (tamed pets of the caster are always ignored)
+
+hud:
+  enabled: true     # action-bar cooldown overview while holding the sword
+
+# Cooldowns in seconds
+cooldowns:
+  cosmic-slash: 8
+  black-hole: 35
+  starfall: 45
+  gravity-shift: 25
+  universal-collapse: 120
+
+passive:
+  cosmic-presence: true          # star / cosmic particles around the wielder
+  gravitational-force:
+    chance: 0.15                 # 0.0 - 1.0 chance per melee hit
+    slow-seconds: 2.0
+    slow-amplifier: 1            # 0 = Slowness I, 1 = Slowness II ...
+
+cosmic-slash:
+  damage: 8.0
+  range: 18.0
+  speed: 1.2                     # blocks per tick
+  half-span: 2.4                 # half width of the crescent
+  knockback: 0.7
+
+black-hole:
+  range: 30.0
+  duration-ticks: 100
+  radius: 9.0
+  pull-strength: 0.35
+  damage: 1.5                    # per damage tick
+  damage-interval-ticks: 10
+
+starfall:
+  range: 40.0
+  radius: 7.0                    # size of the marked area
+  mark-ticks: 30                 # warning time before the first meteor
+  duration-ticks: 100            # how long meteors keep falling
+  spawn-interval-ticks: 4
+  fall-ticks: 18
+  impact-radius: 4.0
+  damage: 9.0
+
+gravity-shift:
+  radius: 7.0
+  launch-velocity: 1.2
+  slow-falling-seconds: 8
+
+ultimate:
+  charge-ticks: 120              # total time from slam to detonation
+  collapse-ticks: 25             # the last part where the galaxy implodes
+  galaxy-radius: 13.0
+  galaxy-height: 14.0            # how high above the ground the galaxy forms
+  pull-radius: 30.0
+  blast-radius: 22.0
+  damage: 40.0
+  launch-strength: 3.0
+  channel-resistance: true       # caster gets heavy damage resistance while charging
+  particle-detail: 2             # 1 = light, 2 = default, 3 = maximum spectacle
