@@ -10,14 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
+
       - name: Build plugin jar
-        run: mvn -B clean package
+        run: mvn -B -f "$(find . -name pom.xml -not -path '*/target/*' | head -1)" clean package
+
       - uses: actions/upload-artifact@v4
         with:
           name: Singularity
-          path: target/Singularity-*.jar
+          path: "**/target/Singularity-*.jar"
